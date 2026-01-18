@@ -1,0 +1,280 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Microsoft Stock Prediction System - Design System */
+
+@layer base {
+  :root {
+    /* Microsoft-inspired color palette */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Microsoft Blue */
+    --primary: 206 100% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light gray surfaces */
+    --secondary: 210 16% 93%;
+    --secondary-foreground: 215 25% 15%;
+
+    --muted: 210 14% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 206 89% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Market signals */
+    --bullish: 142 71% 45%;
+    --bullish-foreground: 0 0% 100%;
+    --bearish: 0 72% 51%;
+    --bearish-foreground: 0 0% 100%;
+    --neutral: 45 93% 47%;
+    --neutral-foreground: 215 25% 15%;
+
+    /* Chart colors */
+    --chart-primary: 206 100% 42%;
+    --chart-secondary: 206 89% 65%;
+    --chart-prediction: 142 71% 45%;
+    --chart-grid: 210 14% 89%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 206 100% 42%;
+
+    --radius: 0.5rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.08), 0 2px 4px -1px hsl(215 25% 15% / 0.04);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.1), 0 4px 6px -2px hsl(215 25% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(215 25% 15% / 0.1), 0 10px 10px -5px hsl(215 25% 15% / 0.04);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 206 100% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 14% 96%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 214 20% 88%;
+    --sidebar-ring: 206 100% 42%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 18% 13%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 18% 13%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 206 100% 55%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 14% 20%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 220 14% 18%;
+    --muted-foreground: 215 16% 60%;
+
+    --accent: 206 89% 60%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 20% 98%;
+
+    --bullish: 142 71% 50%;
+    --bullish-foreground: 220 20% 10%;
+    --bearish: 0 72% 55%;
+    --bearish-foreground: 210 20% 98%;
+    --neutral: 45 93% 55%;
+    --neutral-foreground: 220 20% 10%;
+
+    --chart-primary: 206 100% 55%;
+    --chart-secondary: 206 89% 70%;
+    --chart-prediction: 142 71% 50%;
+    --chart-grid: 220 14% 25%;
+
+    --border: 220 14% 22%;
+    --input: 220 14% 22%;
+    --ring: 206 100% 55%;
+
+    --sidebar-background: 220 18% 12%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 206 100% 55%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 14% 18%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 220 14% 22%;
+    --sidebar-ring: 206 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glass morphism card effect */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 shadow-md;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(206 100% 42%) 0%, hsl(206 89% 35%) 100%);
+  }
+
+  .gradient-hero-overlay {
+    background: linear-gradient(180deg, hsl(206 100% 42% / 0.9) 0%, hsl(220 20% 10% / 0.95) 100%);
+  }
+
+  /* Market signal badges */
+  .badge-bullish {
+    @apply bg-bullish text-bullish-foreground;
+  }
+
+  .badge-bearish {
+    @apply bg-bearish text-bearish-foreground;
+  }
+
+  .badge-neutral {
+    @apply bg-neutral text-neutral-foreground;
+  }
+
+  /* Animated gradient border */
+  .animated-border {
+    position: relative;
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))) border-box;
+    border: 2px solid transparent;
+  }
+
+  /* Pulse animation for live indicators */
+  .pulse-live {
+    animation: pulse-live 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide up animation */
+  .slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scale in animation */
+  .scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Floating animation for chatbot */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+}
