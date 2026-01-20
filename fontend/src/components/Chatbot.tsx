@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { MessageCircle, X, Send, Bot, User } from 'lucide-react';
-import { chatbotResponses } from '@/data/stockData';
 
 interface Message {
   id: number;
@@ -18,14 +17,15 @@ const Chatbot: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: "Hello! I'm your Stock Prediction Assistant. I can help you understand concepts like LSTM, technical indicators, and what Bullish/Bearish signals mean. How can I help you?",
+      text: "Hello! I'm your Stock Prediction Assistant. Ask me anything about stock prediction, LSTM, indicators, or signals.",
       isBot: true,
       timestamp: new Date(),
     },
   ]);
   const [input, setInput] = useState('');
 
-  const handleSend = () => {
+  // ✅ DYNAMIC HANDLE SEND (FASTAPI CONNECTED)
+  const handleSend = async () => {
     if (!input.trim()) return;
 
     const userMessage: Message = {
@@ -36,32 +36,40 @@ const Chatbot: React.FC = () => {
     };
 
     setMessages(prev => [...prev, userMessage]);
-    
-    // Find matching response
-    const lowerInput = input.toLowerCase();
-    let response = chatbotResponses.default;
-    
-    for (const [key, value] of Object.entries(chatbotResponses)) {
-      if (lowerInput.includes(key)) {
-        response = value;
-        break;
-      }
-    }
 
-    setTimeout(() => {
+    try {
+      const response = await fetch("http://localhost:8000/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message: input }),
+      });
+
+      const data = await response.json();
+
       const botMessage: Message = {
         id: messages.length + 2,
-        text: response,
+        text: data.reply,
         isBot: true,
         timestamp: new Date(),
       };
+
       setMessages(prev => [...prev, botMessage]);
-    }, 500);
+    } catch (error) {
+      const errorMessage: Message = {
+        id: messages.length + 2,
+        text: "Unable to connect to the chatbot server. Please try again.",
+        isBot: true,
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    }
 
     setInput('');
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleSend();
     }
@@ -70,8 +78,8 @@ const Chatbot: React.FC = () => {
   const suggestedQuestions = [
     "What is LSTM?",
     "What does Bullish mean?",
-    "How is prediction made?",
     "What is RSI?",
+    "How is stock prediction done?",
   ];
 
   return (
@@ -82,11 +90,7 @@ const Chatbot: React.FC = () => {
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-strong"
         size="icon"
       >
-        {isOpen ? (
-          <X className="w-6 h-6" />
-        ) : (
-          <MessageCircle className="w-6 h-6" />
-        )}
+        {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
       </Button>
 
       {/* Chat Window */}
@@ -100,19 +104,23 @@ const Chatbot: React.FC = () => {
               Stock Prediction Assistant
             </CardTitle>
           </CardHeader>
+
           <CardContent className="p-0">
             <ScrollArea className="h-80 p-4">
               <div className="space-y-4">
                 {messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`flex gap-2 ${message.isBot ? 'justify-start' : 'justify-end'}`}
+                    className={`flex gap-2 ${
+                      message.isBot ? 'justify-start' : 'justify-end'
+                    }`}
                   >
                     {message.isBot && (
                       <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <Bot className="w-3 h-3 text-primary" />
                       </div>
                     )}
+
                     <div
                       className={`max-w-[80%] p-3 rounded-lg text-sm ${
                         message.isBot
@@ -122,6 +130,7 @@ const Chatbot: React.FC = () => {
                     >
                       {message.text}
                     </div>
+
                     {!message.isBot && (
                       <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
                         <User className="w-3 h-3 text-primary-foreground" />
@@ -130,7 +139,7 @@ const Chatbot: React.FC = () => {
                   </div>
                 ))}
               </div>
-              
+
               {messages.length === 1 && (
                 <div className="mt-4">
                   <p className="text-xs text-muted-foreground mb-2">Try asking:</p>
@@ -138,9 +147,7 @@ const Chatbot: React.FC = () => {
                     {suggestedQuestions.map((question, index) => (
                       <button
                         key={index}
-                        onClick={() => {
-                          setInput(question);
-                        }}
+                        onClick={() => setInput(question)}
                         className="text-xs px-2 py-1 rounded-full bg-muted hover:bg-muted/80 text-muted-foreground transition-colors"
                       >
                         {question}
@@ -150,7 +157,7 @@ const Chatbot: React.FC = () => {
                 </div>
               )}
             </ScrollArea>
-            
+
             <div className="p-3 border-t border-border flex gap-2">
               <Input
                 value={input}

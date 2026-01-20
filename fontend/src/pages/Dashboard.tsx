@@ -73,34 +73,10 @@ const Dashboard: React.FC = () => {
           <PredictionHistory />
         </div>
 
-        {/* Academic Footer */}
-        <div className="mt-8 p-4 rounded-lg bg-muted/50 border border-dashed border-border text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <GraduationCap className="w-5 h-5 text-muted-foreground" />
-            <span className="font-medium">Academic Disclaimer</span>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            This system is for academic purposes only. Not intended for real trading.
-          </p>
-        </div>
+        
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border py-6 mt-8">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <TrendingUp className="w-4 h-4 text-primary" />
-            <span className="font-semibold">Microsoft Stock Prediction System</span>
-          </div>
-          <div className="flex flex-wrap justify-center gap-2 mb-3">
-            <Badge variant="secondary">Python</Badge>
-            <Badge variant="secondary">LSTM</Badge>
-            <Badge variant="secondary">TensorFlow</Badge>
-            <Badge variant="secondary">React</Badge>
-          </div>
-          <p className="text-xs text-muted-foreground">© 2024 Academic Research Project</p>
-        </div>
-      </footer>
+       
 
       <Chatbot />
     </div>

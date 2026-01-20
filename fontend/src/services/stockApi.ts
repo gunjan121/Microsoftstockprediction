@@ -3,3 +3,4 @@ export const getMicrosoftStock = async () => {
   if (!response.ok) throw new Error("Failed to fetch stock data");
   return response.json();
 };
+ 
